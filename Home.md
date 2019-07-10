@@ -1,4 +1,5 @@
-## typedef
+# typedef
+## typedef用途
 ### 1.定义一种类型的别名，而不只是简单的宏替换，可以用作同时声明指针型的多个对象。
 比如：
 char* pa, pb; 
@@ -58,6 +59,30 @@ typedef double(*pFuny)();
 typedef pFuny (*pFunParamy)[9];
 原声明的最简化版：
 pFunParamy e;
+
+## typedef需要注意的地方
+### 1. typedef是定义了一种类型的新别名，不同于宏，其不是简单的字符串的替换
+（宏其实就是简单字符串的替换）。
+例如：
+typedef char* PSTR;
+int mystrcmp(const PSTR, const PSTR);
+const PSTR实际上相当于const char*吗？不是的，它实际上相当于char* const。
+原因在于const给予了整个指针本身以常量性，也就是形成了常量指针char* const。
+简单来说，记住当const和typedef一起出现时，typedef不会是简单的字符串替换就行。
+### 2.typedef在语法上是一个存储类的关键字
+typedef在语法上是一个存储类的关键字（如auto、extern、mutable、static、register等一样），虽然它并不真正影响对象的存储特性，如：
+typedef static int INT2; //不可行
+编译将失败，会提示“指定了一个以上的存储类”。
+
+### 3. typedef与#define的区别
+通常讲，typedef要比#define要好，特别是在有指针的场合。请看例子：
+typedef char *pStr1;
+#define pStr2 char *;
+pStr1 s1, s2;
+pStr2 s3, s4;
+在上述的变量定义中，s1、s2、s3都被定义为char *，而s4则定义成了char，不是我们所预期的指针变量，根本原因就在于#define只是简单的字符串替换而typedef则是为一个类型起新名字。
+
+
 
 
 
